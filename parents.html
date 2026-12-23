@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parents Portal — Divine Public School, Balrampur (UP)</title>
+  <link rel="stylesheet" href="shared/styles.css" />
+</head>
+<body>
+
+  <!-- Shared Header (Inside Main Website) -->
+  <header class="site-header is-scrolled">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <div class="brand-crest">DPS</div>
+        <div>
+          <div class="brand-name">Divine Public School</div>
+          <div class="brand-sub">Parents Desk · Balrampur</div>
+        </div>
+      </a>
+      <nav class="nav-links" data-nav-menu>
+        <a href="index.html">← Main Home</a>
+        <a href="#child-tracker" class="active">Child Monitor</a>
+        <a href="#transport">Bus Routes</a>
+        <a href="#circulars">Circulars</a>
+        <a href="#ptm">Book PTM</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="student/index.html" class="btn btn-ghost btn-sm btn-hide-sm">Student Portal</a>
+        <button id="parentAuthBtn" class="btn btn-gold btn-sm" type="button">Parent Sign In</button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Parents Hero w/ Subtle 3D Floating Polyhedra -->
+  <section class="hero" style="min-height:66vh;padding-top:calc(var(--header-h) + 3rem);">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Main Website · Parents Page</div>
+        <h1 class="hero-title" style="font-size:clamp(2.3rem,4.5vw,3.65rem);">
+          Complete Visibility for <span class="gold-text">Every Parent</span>
+        </h1>
+        <p>
+          Stay closely connected with your child's school life — view attendance, homework updates, fee receipts, exam results, bus routes around Balrampur, schedule Parent-Teacher Meetings, and share direct feedback with the Principal.
+        </p>
+        <div class="hero-cta">
+          <a href="#child-tracker" class="btn btn-gold">View Child Dashboard ↓</a>
+          <a href="#ptm" class="btn btn-ghost">📅 Book PTM Slot</a>
+        </div>
+        <div class="status-banner" id="parentModeBanner" style="margin-bottom:0;">
+          <span>Viewing Preview Parent Dashboard · Sign in with your linked Parent account for live Firebase child records.</span>
+        </div>
+      </div>
+
+      <div class="stage-3d-wrap" style="aspect-ratio:16/11;min-height:290px;">
+        <div id="parents3dStage" style="width:100%;height:100%;"></div>
+        <div class="stage-3d-hud">
+          <span class="hud-chip"><span class="hud-dot"></span> 3D Ambient Scene</span>
+          <span class="hud-chip">DPS Parent Connect</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Child Progress Monitor -->
+  <section class="section section-navy" id="child-tracker">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <div class="eyebrow">Child Academic Snapshot</div>
+          <h2 class="section-title">Ward Progress & Fee Monitor</h2>
+          <p class="section-lead" id="childSubtitle">Sample preview for Aarav Verma (Class VIII – A). Sign in as Parent to sync your linked child's live Firestore data.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="parentSwitchLoginBtn">Switch / Sign In Account</button>
+      </div>
+
+      <div class="grid-4 mb-3">
+        <div class="kpi-card">
+          <div><div class="kpi-value" id="pWardName" style="font-size:1.35rem;">Aarav Verma</div><div class="kpi-label" id="pWardClass">Class VIII – A · Roll DPS-26-0801</div></div>
+          <div class="kpi-icon">🧒</div>
+        </div>
+        <div class="kpi-card">
+          <div><div class="kpi-value" id="pAttendance">94%</div><div class="kpi-label">Attendance This Term</div></div>
+          <div class="kpi-icon" style="color:var(--emerald);">📅</div>
+        </div>
+        <div class="kpi-card">
+          <div><div class="kpi-value" id="pAvgScore">91.2%</div><div class="kpi-label">Latest Exam Average</div></div>
+          <div class="kpi-icon" style="color:var(--teal-400);">📊</div>
+        </div>
+        <div class="kpi-card">
+          <div><div class="kpi-value" id="pPendingFee">₹6,750</div><div class="kpi-label">Upcoming Quarter Due</div></div>
+          <div class="kpi-icon" style="color:var(--amber);">💳</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-dark">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display" style="margin:0;">Fee Payment History</h3>
+            <span class="badge badge-gold">Academic Year 2026–27</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dps-table" style="min-width:460px;">
+              <thead><tr><th>Installment</th><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead>
+              <tbody id="parentFeesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-dark">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display" style="margin:0;">Recent Homework Tracker</h3>
+            <a href="student/index.html" class="text-xs text-gold">Open Student Portal →</a>
+          </div>
+          <div id="parentHwList" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+      </div>
+
+      <div class="card-dark mt-3">
+        <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+          <h3 class="font-display" style="margin:0;">Recent Daily Attendance Log</h3>
+          <span class="badge badge-teal">Updated by Class Teacher</span>
+        </div>
+        <div class="flex flex-wrap gap-1" id="parentAttendanceChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bus Routes & Fee Structure (Ivory) -->
+  <section class="section section-ivory" id="transport">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <div class="eyebrow">Safe Commute</div>
+          <h2 class="section-title">Balrampur School Bus Routes</h2>
+          <p class="section-lead">Verified drivers, fixed pickup schedules, and GPS-ready buses covering major neighborhoods of Balrampur.</p>
+        </div>
+        <span class="badge badge-green">Safety First</span>
+      </div>
+      <div class="table-wrap">
+        <table class="dps-table">
+          <thead><tr><th>Route</th><th>Coverage Area</th><th>Pickup Time</th><th>Bus No.</th><th>Driver</th></tr></thead>
+          <tbody id="busRoutesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circulars for Parents (Dark) -->
+  <section class="section section-dark section-sm" id="circulars">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Parent Circulars</div>
+        <h2 class="section-title">Latest School Notices & Guidelines</h2>
+      </div>
+      <div class="grid-2" id="parentCircularsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PTM Booking + Direct Feedback Box (Ivory) -->
+  <section class="section section-ivory" id="ptm">
+    <div class="container">
+      <div class="grid-2" style="gap:2.2rem;align-items:start;">
+        <!-- PTM Form -->
+        <div class="card-ivory" style="padding:2rem;border-top:4px solid var(--gold-500);">
+          <div class="eyebrow">Parent-Teacher Meet</div>
+          <h2 class="font-display" style="font-size:1.75rem;color:var(--navy-900);">Book a PTM Time Slot</h2>
+          <p class="text-sm text-muted mb-2">Reserve your slot directly with our faculty — synced straight to Admin Portal.</p>
+          <form id="ptmForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="ptmParent">Parent Name *</label>
+              <input class="form-control" id="ptmParent" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ptmStudent">Student Name *</label>
+              <input class="form-control" id="ptmStudent" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ptmPhone">Phone Number *</label>
+              <input class="form-control" id="ptmPhone" required pattern="[0-9+\-\s()]{7,20}" placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ptmClass">Class</label>
+              <select class="form-control" id="ptmClass">
+                <option>Nursery</option><option>LKG</option><option>UKG</option>
+                <option>Class I</option><option>Class II</option><option>Class III</option>
+                <option>Class IV</option><option>Class V</option><option>Class VI</option>
+                <option>Class VII</option><option selected>Class VIII</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ptmDate">Preferred Date *</label>
+              <input class="form-control" id="ptmDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ptmSlot">Preferred Slot</label>
+              <select class="form-control" id="ptmSlot">
+                <option>09:00 AM – 09:30 AM</option>
+                <option>10:00 AM – 10:30 AM</option>
+                <option>11:00 AM – 11:30 AM</option>
+                <option>12:00 PM – 12:30 PM</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ptmReason">Topic to Discuss</label>
+              <textarea class="form-control" id="ptmReason" placeholder="Academic progress, homework support, transport..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-navy btn-lg" style="width:100%;">Confirm PTM Request →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="card-ivory" id="feedback" style="padding:2rem;border-top:4px solid var(--teal-500);">
+          <div class="eyebrow" style="color:var(--teal-600);border-color:rgba(24,131,118,0.3);background:rgba(36,168,152,0.1);">Direct Principal Connect</div>
+          <h2 class="font-display" style="font-size:1.75rem;color:var(--navy-900);">Feedback & Suggestion Box</h2>
+          <p class="text-sm text-muted mb-2">Your suggestions help Divine Public School continuously improve.</p>
+          <form id="feedbackForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fbName">Your Name *</label>
+              <input class="form-control" id="fbName" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fbCategory">Category *</label>
+              <select class="form-control" id="fbCategory" required>
+                <option>Academics</option>
+                <option>Appreciation</option>
+                <option>Transport</option>
+                <option>Campus Safety</option>
+                <option>Suggestion</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fbPhone">Phone (Optional)</label>
+              <input class="form-control" id="fbPhone" pattern="[0-9+\-\s()]{7,20}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fbRating">Overall Rating</label>
+              <select class="form-control" id="fbRating">
+                <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                <option value="3">⭐⭐⭐ (3/5)</option>
+                <option value="2">⭐⭐ (2/5)</option>
+                <option value="1">⭐ (1/5)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="fbMessage">Message *</label>
+              <textarea class="form-control" id="fbMessage" required minlength="5" maxlength="2000" placeholder="Share your experience or suggestion..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-teal btn-lg" style="width:100%;">Send Feedback →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="padding:2.5rem 0;">
+    <div class="container flex flex-wrap items-center justify-between gap-2 text-sm">
+      <span>© 2026 Divine Public School, Balrampur (UP) · Parents Portal</span>
+      <div class="flex flex-wrap gap-2">
+        <a href="index.html" class="text-gold">Main Website</a>
+        <a href="student/index.html" class="text-gold">Student Portal</a>
+        <a href="https://coderanand936941.github.io/divine-public-school-balrampur-admin/" target="_blank" rel="noopener" class="text-gold">Admin Portal ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { mountAmbientOrbs3D } from "./shared/three-scenes.js";
+    import {
+      initAuthWatcher, signInEmail, signUpEmail, signInGoogle, signOutUser, formatFirebaseError
+    } from "./shared/firebase-config.js";
+    import { getSchoolSettings, listCollection, createRecord } from "./shared/data-store.js";
+    import {
+      escapeHtml, formatCurrency, showToast, openModal, closeModal, initMobileNav
+    } from "./shared/ui.js";
+
+    initMobileNav();
+    mountAmbientOrbs3D(document.getElementById("parents3dStage"));
+
+    let currentUser = null;
+    let currentProfile = null;
+
+    function openParentAuthModal() {
+      openModal("Parent Account — Firebase Sign In", `
+        <p class="text-sm text-muted mb-2">Sign in to connect your linked child's live Firestore attendance, results & fees.</p>
+        <div class="auth-tabs" style="margin-top:0;">
+          <button type="button" class="auth-tab active" data-pm="login">Sign In</button>
+          <button type="button" class="auth-tab" data-pm="signup">Create Parent Account</button>
+        </div>
+        <form id="parentAuthForm" class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group" id="pNameWrap" style="display:none;">
+            <label class="form-label">Parent Full Name</label>
+            <input class="form-control" id="pAuthName" placeholder="Mr. / Mrs. Full Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-control" id="pAuthEmail" type="email" required placeholder="parent@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-control" id="pAuthPass" type="password" required minlength="6" placeholder="••••••" />
+          </div>
+          <button type="submit" class="btn btn-gold" id="pAuthSubmit" style="width:100%;">Sign In with Firebase</button>
+          <button type="button" class="btn btn-ghost" id="pGoogleBtn" style="width:100%;">Continue with Google</button>
+        </form>
+      `);
+      let mode = "login";
+      document.querySelectorAll("[data-pm]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          mode = tab.dataset.pm;
+          document.querySelectorAll("[data-pm]").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("pNameWrap").style.display = mode === "signup" ? "flex" : "none";
+          document.getElementById("pAuthSubmit").textContent = mode === "signup" ? "Register Parent Account" : "Sign In with Firebase";
+        });
+      });
+      document.getElementById("parentAuthForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          if (mode === "signup") {
+            await signUpEmail({
+              email: document.getElementById("pAuthEmail").value,
+              password: document.getElementById("pAuthPass").value,
+              displayName: document.getElementById("pAuthName").value,
+              role: "parent"
+            });
+            showToast("Parent account created! Admin can link your child UID.", "success");
+          } else {
+            await signInEmail(document.getElementById("pAuthEmail").value, document.getElementById("pAuthPass").value);
+            showToast("Signed in successfully!", "success");
+          }
+          closeModal();
+        } catch (err) {
+          showToast(formatFirebaseError(err), "error", 5000);
+        }
+      });
+      document.getElementById("pGoogleBtn").addEventListener("click", async () => {
+        try {
+          await signInGoogle("parent");
+          showToast("Signed in with Google!", "success");
+          closeModal();
+        } catch (err) {
+          showToast(formatFirebaseError(err), "error", 5000);
+        }
+      });
+    }
+
+    document.getElementById("parentAuthBtn").addEventListener("click", async () => {
+      if (currentUser) {
+        await signOutUser();
+        showToast("Signed out.", "info");
+      } else {
+        openParentAuthModal();
+      }
+    });
+    document.getElementById("parentSwitchLoginBtn").addEventListener("click", openParentAuthModal);
+
+    async function loadParentDashboard(user) {
+      const [settingsRes, noticesRes, hwRes, feesRes, attRes, stuRes, resRes] = await Promise.all([
+        getSchoolSettings(),
+        listCollection("notices", { whereEq: ["isPublic", true], max: 6 }),
+        listCollection("homework", { max: 6 }),
+        user ? listCollection("fees", { whereEq: ["parentUid", user.uid], max: 10 }) : listCollection("fees", { max: 10 }),
+        user ? listCollection("attendance", { whereEq: ["parentUid", user.uid], max: 12 }) : listCollection("attendance", { max: 12 }),
+        user ? listCollection("students", { whereEq: ["parentUid", user.uid], max: 3 }) : listCollection("students", { max: 1 }),
+        user ? listCollection("results", { whereEq: ["parentUid", user.uid], max: 3 }) : listCollection("results", { max: 1 })
+      ]);
+
+      // Bus Routes
+      document.getElementById("busRoutesBody").innerHTML = (settingsRes.data.busRoutes || []).map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.route)}</strong></td>
+          <td>${escapeHtml(r.area)}</td>
+          <td><span class="badge badge-teal">${escapeHtml(r.time)}</span></td>
+          <td class="font-mono">${escapeHtml(r.busNo)}</td>
+          <td>${escapeHtml(r.driver)}</td>
+        </tr>
+      `).join("");
+
+      // Circulars
+      document.getElementById("parentCircularsGrid").innerHTML = noticesRes.items.map((n) => `
+        <div class="card-dark">
+          <span class="badge ${n.pinned ? "badge-gold" : "badge-teal"} mb-1">${escapeHtml(n.category || "Circular")}</span>
+          <h3 class="font-display" style="font-size:1.25rem;">${escapeHtml(n.title)}</h3>
+          <p class="text-sm text-muted" style="margin:0;">${escapeHtml(n.body || "")}</p>
+        </div>
+      `).join("");
+
+      // Ward snapshot
+      const ward = stuRes.items[0];
+      if (ward) {
+        document.getElementById("pWardName").textContent = ward.name;
+        document.getElementById("pWardClass").textContent = `${ward.className || "—"} ${ward.section ? "– " + ward.section : ""} · Roll ${ward.rollNo || "—"}`;
+      }
+      const totalAtt = attRes.items.length;
+      const presentCount = attRes.items.filter((a) => a.status === "Present").length;
+      const attPct = totalAtt ? Math.round((presentCount / totalAtt) * 100) : 94;
+      document.getElementById("pAttendance").textContent = `${attPct}%`;
+
+      if (resRes.items[0]?.percentage != null) {
+        document.getElementById("pAvgScore").textContent = `${resRes.items[0].percentage}%`;
+      }
+
+      const pendingTotal = feesRes.items
+        .filter((f) => String(f.status).toLowerCase() !== "paid")
+        .reduce((acc, f) => acc + Number(f.amount || 0), 0);
+      document.getElementById("pPendingFee").textContent = formatCurrency(pendingTotal);
+
+      document.getElementById("parentFeesBody").innerHTML = feesRes.items.map((f) => `
+        <tr>
+          <td>${escapeHtml(f.title)}</td>
+          <td>${formatCurrency(f.amount)}</td>
+          <td>${escapeHtml(f.dueDate || "—")}</td>
+          <td><span class="badge ${f.status === "Paid" ? "badge-green" : "badge-amber"}">${escapeHtml(f.status)}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="text-muted">No fee records found yet.</td></tr>`;
+
+      document.getElementById("parentHwList").innerHTML = hwRes.items.slice(0, 4).map((h) => `
+        <div style="padding:0.85rem 1rem;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+          <div class="flex items-center justify-between gap-1">
+            <strong class="text-sm">${escapeHtml(h.subject || "Subject")}: ${escapeHtml(h.title)}</strong>
+            <span class="badge badge-gold">${escapeHtml(h.dueDate || "Soon")}</span>
+          </div>
+          <p class="text-xs text-muted mt-1" style="margin:0;">${escapeHtml(h.description || "")}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("parentAttendanceChips").innerHTML = attRes.items.map((a) => `
+        <span class="badge ${a.status === "Present" ? "badge-green" : "badge-red"}">${escapeHtml(a.date)} · ${escapeHtml(a.status)}</span>
+      `).join("");
+    }
+
+    initAuthWatcher((user, profile) => {
+      currentUser = user;
+      currentProfile = profile;
+      const btn = document.getElementById("parentAuthBtn");
+      const banner = document.getElementById("parentModeBanner");
+      if (user) {
+        btn.textContent = "Sign Out";
+        banner.classList.add("is-live");
+        banner.innerHTML = `<span>Signed in as <strong>${escapeHtml(profile?.displayName || user.email)}</strong> · Live Firebase Connected (<code>chat-7c5d9</code>)</span>`;
+        document.getElementById("childSubtitle").textContent = "Live Firebase view for your linked ward account. Contact Admin to link your child's student ID if needed.";
+      } else {
+        btn.textContent = "Parent Sign In";
+        banner.classList.remove("is-live");
+        banner.innerHTML = `<span>Viewing Preview Parent Dashboard · Sign in with your linked Parent account for live Firebase child records.</span>`;
+      }
+      loadParentDashboard(user);
+    });
+
+    // PTM Request Submit
+    document.getElementById("ptmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        parentName: document.getElementById("ptmParent").value.trim(),
+        studentName: document.getElementById("ptmStudent").value.trim(),
+        phone: document.getElementById("ptmPhone").value.trim(),
+        className: document.getElementById("ptmClass").value,
+        preferredDate: document.getElementById("ptmDate").value,
+        timeSlot: document.getElementById("ptmSlot").value,
+        reason: document.getElementById("ptmReason").value.trim(),
+        status: "requested"
+      };
+      if (currentUser) payload.parentUid = currentUser.uid;
+      try {
+        const res = await createRecord("ptmRequests", payload, { allowDemoFallback: true });
+        e.target.reset();
+        showToast(res.source === "live" ? "PTM slot request Firebase mein save ho gayi!" : "PTM saved in Preview mode.", "success");
+      } catch (err) {
+        showToast(formatFirebaseError(err), "error");
+      }
+    });
+
+    // Feedback Submit
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fbName").value.trim(),
+        category: document.getElementById("fbCategory").value,
+        rating: Number(document.getElementById("fbRating").value),
+        message: document.getElementById("fbMessage").value.trim(),
+        status: "new"
+      };
+      const phone = document.getElementById("fbPhone").value.trim();
+      if (phone) payload.phone = phone;
+      if (currentUser) payload.parentUid = currentUser.uid;
+      try {
+        const res = await createRecord("feedbacks", payload, { allowDemoFallback: true });
+        e.target.reset();
+        showToast(res.source === "live" ? "Dhanyavaad! Aapka feedback submit ho gaya." : "Feedback saved in Preview mode.", "success");
+      } catch (err) {
+        showToast(formatFirebaseError(err), "error");
+      }
+    });
+  </script>
+</body>
+</html>
