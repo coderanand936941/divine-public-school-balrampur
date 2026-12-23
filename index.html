@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Public School, Balrampur (UP) — Official Website</title>
+  <meta name="description" content="Divine Public School, Balrampur, Uttar Pradesh (Nai Bazar / Teachers Colony, UDISE: 09522901604). Premium modern school website with interactive 3D campus, Parents Page, Student Portal & Admin Portal." />
+  <link rel="stylesheet" href="shared/styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand">
+        <div class="brand-crest">DPS</div>
+        <div>
+          <div class="brand-name">Divine Public School</div>
+          <div class="brand-sub">Balrampur · Uttar Pradesh</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" data-nav-menu aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#campus-3d">3D Campus</a>
+        <a href="#academics">Academics</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#notices">Notices</a>
+        <a href="#admissions">Admissions</a>
+        <a href="parents.html">Parents Page</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="parents.html" class="btn btn-ghost btn-sm btn-hide-sm">Parents</a>
+        <a href="student/index.html" class="btn btn-gold btn-sm">Student Portal</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero with Real 3D Campus Crest -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Est. Excellence · Balrampur, UP · 271201</div>
+        <h1 class="hero-title">
+          Shaping Bright Minds at <span class="gold-text">Divine Public School</span>
+        </h1>
+        <p id="heroTagline">
+          A modern, values-driven learning ecosystem in Nai Bazar, Balrampur — uniting interactive 3D digital infrastructure, dedicated faculty, and live connected portals for Parents, Students, and Administration.
+        </p>
+        <div class="hero-cta">
+          <a href="#admissions" class="btn btn-gold btn-lg">Apply for Admission 2026–27 →</a>
+          <a href="parents.html" class="btn btn-ghost btn-lg">👨‍👩‍👧 Parents Page</a>
+          <a href="student/index.html" class="btn btn-teal btn-lg">🎓 Student Portal</a>
+        </div>
+        <div class="hero-pills">
+          <span>🏫 <strong>UDISE:</strong> <span id="heroUdise" class="font-mono">09522901604</span></span>
+          <span>📚 <strong>Co-Ed:</strong> Nursery – Class VIII</span>
+          <span>☁️ <strong>Live Firebase:</strong> Unified Ecosystem</span>
+        </div>
+      </div>
+
+      <div class="stage-3d-wrap" aria-label="Interactive 3D school crest and academic campus">
+        <div id="hero3dStage" style="width:100%;height:100%;"></div>
+        <div class="stage-3d-hud">
+          <span class="hud-chip"><span class="hud-dot"></span> Real-Time 3D WebGL</span>
+          <span class="hud-chip">Drag to Rotate · Interactive</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Stats Strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat-cell">
+          <div class="stat-num" id="statStudents">950+</div>
+          <div class="stat-label">Happy Students</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num" id="statTeachers">42+</div>
+          <div class="stat-label">Dedicated Faculty</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num" id="statPassRate">99.4%</div>
+          <div class="stat-label">Academic Excellence</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num" id="statSmartClasses">24+</div>
+          <div class="stat-label">Smart Classrooms & Labs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Notice Ticker -->
+  <div class="notice-ticker">
+    <div class="container ticker-inner">
+      <span class="badge badge-gold">Latest Circulars</span>
+      <div class="ticker-track">
+        <div class="ticker-marquee" id="noticeTickerText">
+          Admissions Open for 2026–27 (Nursery – Class VIII) &nbsp;•&nbsp; Visit the Parents Page for PTM booking & bus routes &nbsp;•&nbsp; Student Portal live with homework, timetable & e-library
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Principal Message (Ivory Editorial Band) -->
+  <section class="section section-ivory" id="about">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:clamp(2rem,4vw,3.5rem);">
+        <div class="reveal">
+          <div class="eyebrow">About Our Institution</div>
+          <h2 class="section-title">Rooted in Values. Built for the Future.</h2>
+          <p class="section-lead" style="margin-bottom:1.25rem;">
+            Situated in the heart of Balrampur (Nai Bazar / Teachers Colony), Divine Public School blends disciplined academic fundamentals with hands-on digital literacy, science discovery, and character education.
+          </p>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="card-ivory" style="padding:1.2rem;">
+              <strong class="gold-text" style="font-size:1.05rem;">Smart Learning</strong>
+              <p class="text-sm text-muted mt-1" style="margin-bottom:0;">Interactive digital boards, coding fundamentals, and visual concept labs.</p>
+            </div>
+            <div class="card-ivory" style="padding:1.2rem;">
+              <strong class="gold-text" style="font-size:1.05rem;">Safe Campus</strong>
+              <p class="text-sm text-muted mt-1" style="margin-bottom:0;">CCTV-monitored corridors, hygienic water, and verified GPS bus transport.</p>
+            </div>
+            <div class="card-ivory" style="padding:1.2rem;">
+              <strong class="gold-text" style="font-size:1.05rem;">Holistic Growth</strong>
+              <p class="text-sm text-muted mt-1" style="margin-bottom:0;">Sports, debate, Hindi & English elocution, art, music, and house competitions.</p>
+            </div>
+            <div class="card-ivory" style="padding:1.2rem;">
+              <strong class="gold-text" style="font-size:1.05rem;">Parent Partnership</strong>
+              <p class="text-sm text-muted mt-1" style="margin-bottom:0;">Direct digital access to circulars, homework, attendance, fees & PTM slots.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-ivory reveal" style="padding:2.2rem;border-top:4px solid var(--gold-500);">
+          <span class="badge badge-gold mb-2">Principal's Desk</span>
+          <h3 class="font-display" style="font-size:1.75rem;color:var(--navy-900);margin-bottom:0.85rem;">
+            “Education is the foundation of a confident, compassionate society.”
+          </h3>
+          <p class="text-muted" id="principalMsg" style="font-size:1rem;line-height:1.72;">
+            At Divine Public School, Balrampur, every child is nurtured with strong moral roots, modern digital literacy, and curiosity-led learning. Our integrated Student, Parent, and Admin ecosystem ensures complete transparency and partnership in every learner's journey.
+          </p>
+          <div class="divider"></div>
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <div>
+              <strong id="principalName" style="color:var(--navy-900);font-size:1.02rem;">Dr. Arvind Kumar Mishra</strong>
+              <div class="text-xs text-muted">Principal, Divine Public School, Balrampur</div>
+            </div>
+            <a href="parents.html#ptm" class="btn btn-outline-dark btn-sm">Schedule PTM</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Campus Tour -->
+  <section class="section section-navy" id="campus-3d">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <div class="eyebrow">Real 3D Architectural Explorer</div>
+          <h2 class="section-title">Explore Our <span class="gold-text">3D Virtual Campus</span></h2>
+          <p class="section-lead">Switch between wings below or drag directly across the 3D scene to orbit Divine Public School's campus layout.</p>
+        </div>
+        <span class="badge badge-teal">Three.js WebGL · Live Lighting</span>
+      </div>
+
+      <div class="zone-pills" id="campusZoneButtons">
+        <button type="button" class="zone-pill active" data-zone="overview">Overview</button>
+        <button type="button" class="zone-pill" data-zone="main-wing">Main Academic Wing</button>
+        <button type="button" class="zone-pill" data-zone="library-dome">Library Dome</button>
+        <button type="button" class="zone-pill" data-zone="science-lab">STEM & Computer Lab</button>
+        <button type="button" class="zone-pill" data-zone="sports-ground">Sports Arena</button>
+        <button type="button" class="zone-pill" data-zone="auditorium">Courtyard & Stage</button>
+      </div>
+
+      <div class="stage-3d-wrap stage-3d-campus reveal">
+        <div id="campusTourStage" style="width:100%;height:100%;"></div>
+        <div class="stage-3d-hud">
+          <span class="hud-chip"><span class="hud-dot"></span> <span id="zoneHudTitle">Full Campus Overview</span></span>
+          <span class="hud-chip">Drag to Orbit Camera</span>
+        </div>
+      </div>
+
+      <div class="card-dark mt-2 reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <strong class="text-gold" id="zoneDescTitle">Full Campus Overview</strong>
+          <p class="text-sm text-muted" id="zoneDescText" style="margin:0.25rem 0 0;">Complete 3D architectural layout of Divine Public School, Balrampur — smart academic wings, library dome, STEM lab, courtyard & sports ground.</p>
+        </div>
+        <a href="#admissions" class="btn btn-gold btn-sm">Book Campus Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Digital Ecosystem Launchpad -->
+  <section class="section section-dark" id="portals">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Connected School Ecosystem</div>
+        <h2 class="section-title">One Unified Database. Three Dedicated Experiences.</h2>
+        <p class="section-lead">Powered by a single shared Firebase configuration (<code class="font-mono" style="color:var(--gold-300);">chat-7c5d9</code>) and unified Firestore security rules.</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card-dark portal-card">
+          <div>
+            <div class="card-icon">👨‍👩‍👧</div>
+            <span class="badge badge-gold mb-1">Inside Main Website</span>
+            <h3 class="font-display" style="font-size:1.55rem;">Parents Portal Page</h3>
+            <p class="text-sm text-muted">Monitor child progress, attendance summary, fee status, homework alerts, Balrampur bus routes, circulars, PTM slot booking & feedback desk.</p>
+          </div>
+          <a href="parents.html" class="btn btn-gold btn-sm mt-2">Open Parents Page →</a>
+        </div>
+
+        <div class="card-dark portal-card">
+          <div>
+            <div class="card-icon" style="color:var(--teal-400);border-color:rgba(60,203,185,0.35);">🎓</div>
+            <span class="badge badge-teal mb-1">Dedicated Website</span>
+            <h3 class="font-display" style="font-size:1.55rem;">Student Portal</h3>
+            <p class="text-sm text-muted">Personalized dashboard, class timetable, homework submissions, attendance ring chart, printable report card, e-library notes, digital ID card & 3D trophy shelf.</p>
+          </div>
+          <a href="student/index.html" class="btn btn-teal btn-sm mt-2">Launch Student Website →</a>
+        </div>
+
+        <div class="card-dark portal-card">
+          <div>
+            <div class="card-icon">🛡️</div>
+            <span class="badge badge-blue mb-1">Dedicated Website</span>
+            <h3 class="font-display" style="font-size:1.55rem;">Admin Command Center</h3>
+            <p class="text-sm text-muted">Full CRUD control over students, faculty, notices, events, admissions, homework, attendance, results, fees, PTM bookings, gallery & school settings.</p>
+          </div>
+          <a href="https://coderanand936941.github.io/divine-public-school-balrampur-admin/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm mt-2">Launch Admin Website ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics & Programs (Ivory) -->
+  <section class="section section-ivory" id="academics">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Academic Architecture</div>
+        <h2 class="section-title">Designed for Curious Young Learners</h2>
+        <p class="section-lead">Structured progression from foundational literacy through middle-school mastery in science, mathematics, languages, and digital skills.</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card-ivory">
+          <div class="card-icon">🌱</div>
+          <span class="badge badge-teal mb-1">Nursery – UKG</span>
+          <h3 class="font-display" style="font-size:1.45rem;">Pre-Primary Wing</h3>
+          <p class="text-sm text-muted">Activity-based phonics, Montessori play, storytelling, number sense, fine-motor art, and joyful early socialization.</p>
+        </div>
+        <div class="card-ivory">
+          <div class="card-icon">📘</div>
+          <span class="badge badge-gold mb-1">Classes I – V</span>
+          <h3 class="font-display" style="font-size:1.45rem;">Primary Foundation</h3>
+          <p class="text-sm text-muted">Strong command over English, Hindi, Mathematics, EVS, and introductory computer literacy with regular formative assessments.</p>
+        </div>
+        <div class="card-ivory">
+          <div class="card-icon">🚀</div>
+          <span class="badge badge-blue mb-1">Classes VI – VIII</span>
+          <h3 class="font-display" style="font-size:1.45rem;">Middle School Wing</h3>
+          <p class="text-sm text-muted">Conceptual Physics/Chemistry/Biology labs, algebra, Sanskrit, Olympiad coaching, coding projects, and leadership clubs.</p>
+        </div>
+      </div>
+
+      <!-- Facilities Grid -->
+      <div class="grid-4 mt-3 reveal">
+        <div class="card-ivory" style="padding:1.35rem;"><strong>💻 Smart Computer Lab</strong><p class="text-xs text-muted mt-1" style="margin:0;">Guided digital literacy & safe web skills.</p></div>
+        <div class="card-ivory" style="padding:1.35rem;"><strong>🔬 Science Discovery Lab</strong><p class="text-xs text-muted mt-1" style="margin:0;">Hands-on kits for curiosity-driven learning.</p></div>
+        <div class="card-ivory" style="padding:1.35rem;"><strong>📚 Knowledge Library</strong><p class="text-xs text-muted mt-1" style="margin:0;">8,500+ books, journals & reading corners.</p></div>
+        <div class="card-ivory" style="padding:1.35rem;"><strong>🚌 GPS School Buses</strong><p class="text-xs text-muted mt-1" style="margin:0;">Covering Tulsipur Rd, Civil Lines & Nai Bazar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Directory (Dark) -->
+  <section class="section section-navy" id="faculty">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <div class="eyebrow">Educators & Mentors</div>
+          <h2 class="section-title">Meet Our <span class="gold-text">Dedicated Faculty</span></h2>
+          <p class="section-lead">Experienced, approachable teachers committed to every child's academic confidence and moral character.</p>
+        </div>
+        <span class="badge badge-gold" id="facultySourceBadge">Syncing Firebase…</span>
+      </div>
+      <div class="grid-3 reveal" id="facultyGrid"></div>
+    </div>
+  </section>
+
+  <!-- Notices & Upcoming Events (Ivory) -->
+  <section class="section section-ivory" id="notices">
+    <div class="container">
+      <div class="grid-2" style="gap:2.2rem;">
+        <div class="reveal">
+          <div class="eyebrow">Notice Board</div>
+          <h2 class="section-title" style="font-size:2.2rem;">Official Circulars</h2>
+          <div id="noticesList" class="mt-2" style="display:flex;flex-direction:column;gap:0.95rem;"></div>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">School Calendar</div>
+          <h2 class="section-title" style="font-size:2.2rem;">Upcoming Events</h2>
+          <div id="eventsList" class="mt-2" style="display:flex;flex-direction:column;gap:0.95rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Gallery (Dark) -->
+  <section class="section section-dark" id="gallery">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Life at DPS Balrampur</div>
+        <h2 class="section-title">Campus Highlights & Gallery</h2>
+        <p class="section-lead">Glimpses of our classrooms, discovery labs, cultural celebrations, and sporting spirit.</p>
+      </div>
+      <div class="gallery-grid reveal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Fee Overview + Online Admission Form (Ivory) -->
+  <section class="section section-ivory" id="admissions">
+    <div class="container">
+      <div class="grid-2" style="gap:2.4rem;align-items:start;">
+        <div class="reveal">
+          <div class="eyebrow">Admissions 2026–27 Open</div>
+          <h2 class="section-title">Begin Your Child's Journey</h2>
+          <p class="section-lead">Submit your inquiry below — it saves directly to our live Firebase Admin Portal for fast callback and campus tour scheduling.</p>
+
+          <h3 class="font-display mt-3 mb-1" style="font-size:1.35rem;color:var(--navy-900);">Transparent Fee Structure (Overview)</h3>
+          <div class="table-wrap mt-1">
+            <table class="dps-table">
+              <thead>
+                <tr><th>Class Group</th><th>Monthly Tuition</th><th>Transport (Opt.)</th><th>Annual Charges</th></tr>
+              </thead>
+              <tbody id="feeOverviewBody"></tbody>
+            </table>
+          </div>
+          <p class="text-xs text-muted mt-1">* Exact fee details & scholarship slabs are confirmed during campus admission counselling.</p>
+
+          <div class="card-ivory mt-2" style="padding:1.25rem;background:#faf4e6;border-color:rgba(217,168,78,0.4);">
+            <strong style="color:var(--navy-900);">Documents Required at Admission:</strong>
+            <p class="text-sm text-muted mt-1" style="margin:0;">Birth Certificate · Aadhaar Card (Student & Parent) · 2 Passport Photos · Transfer Certificate (if applicable) · Previous Report Card.</p>
+          </div>
+        </div>
+
+        <div class="card-ivory reveal" style="padding:2rem;border-top:4px solid var(--gold-500);">
+          <h3 class="font-display" style="font-size:1.65rem;color:var(--navy-900);">Online Admission Inquiry</h3>
+          <p class="text-sm text-muted mb-2">Fill the form — our admission counselor will reach out promptly.</p>
+          <form id="admissionForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="admStudent">Student Full Name *</label>
+              <input class="form-control" id="admStudent" required minlength="2" maxlength="120" placeholder="e.g. Aarav Verma" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admParent">Parent / Guardian Name *</label>
+              <input class="form-control" id="admParent" required minlength="2" maxlength="120" placeholder="e.g. Mr. Vivek Verma" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admPhone">Mobile Number *</label>
+              <input class="form-control" id="admPhone" required pattern="[0-9+\-\s()]{7,20}" placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admClass">Class Applied For *</label>
+              <select class="form-control" id="admClass" required>
+                <option value="">Select Class</option>
+                <option>Nursery</option><option>LKG</option><option>UKG</option>
+                <option>Class I</option><option>Class II</option><option>Class III</option>
+                <option>Class IV</option><option>Class V</option><option>Class VI</option>
+                <option>Class VII</option><option>Class VIII</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admEmail">Email (Optional)</label>
+              <input class="form-control" id="admEmail" type="email" placeholder="parent@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admPrevSchool">Previous School (Optional)</label>
+              <input class="form-control" id="admPrevSchool" placeholder="School name" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="admMessage">Message / Transport Area</label>
+              <textarea class="form-control" id="admMessage" placeholder="Tell us your locality in Balrampur or any query..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-navy btn-lg" id="admSubmitBtn" style="width:100%;">Submit Admission Inquiry →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-dark section-sm">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Parent Voices</div>
+        <h2 class="section-title">Trusted by Families Across Balrampur</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card-dark">
+          <p class="text-sm" style="font-style:italic;">“My daughter's confidence in English speaking and Science has grown wonderfully. Having the Parents Page and Student Portal in one place keeps us informed every day.”</p>
+          <strong class="text-gold text-sm">— Mrs. Pooja Agarwal, Civil Lines</strong>
+        </div>
+        <div class="card-dark">
+          <p class="text-sm" style="font-style:italic;">“Safe campus, caring teachers, and strong discipline. The online homework and exam result system makes tracking progress effortless.”</p>
+          <strong class="text-gold text-sm">— Mr. Sanjay Mishra, Teachers Colony</strong>
+        </div>
+        <div class="card-dark">
+          <p class="text-sm" style="font-style:italic;">“Divine Public School gives children modern computer education while keeping Indian cultural values strong. Truly the best experience.”</p>
+          <strong class="text-gold text-sm">— Mr. Rajesh Tiwari, Nai Bazar</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand mb-2">
+            <div class="brand-crest">DPS</div>
+            <div>
+              <div class="brand-name">Divine Public School</div>
+              <div class="brand-sub">Balrampur · Uttar Pradesh</div>
+            </div>
+          </div>
+          <p class="text-sm" id="footerAddress">Nai Bazar / Teachers Colony, Balrampur, Uttar Pradesh – 271201</p>
+          <p class="text-xs font-mono" style="color:var(--gold-300);">UDISE Code: <span id="footerUdise">09522901604</span></p>
+          <p class="text-sm mt-1">📞 <span id="footerPhone">+91 98XXX XXXXX</span><br />✉️ <span id="footerEmail">info@divinepublicschool.edu.in</span><br />🕒 <span id="footerTiming">Mon – Sat · 7:45 AM to 2:00 PM</span></p>
+        </div>
+
+        <div>
+          <div class="footer-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#about">About School</a></li>
+            <li><a href="#campus-3d">3D Virtual Campus</a></li>
+            <li><a href="#academics">Academics & Labs</a></li>
+            <li><a href="#faculty">Faculty Directory</a></li>
+            <li><a href="#admissions">Admissions 2026–27</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Digital Portals</div>
+          <ul class="footer-links">
+            <li><a href="parents.html">👨‍👩‍👧 Parents Page</a></li>
+            <li><a href="student/index.html">🎓 Student Portal Website</a></li>
+            <li><a href="https://coderanand936941.github.io/divine-public-school-balrampur-admin/" target="_blank" rel="noopener">🛡️ Admin Portal Website ↗</a></li>
+            <li><a href="parents.html#transport">🚌 Bus Routes</a></li>
+            <li><a href="parents.html#ptm">📅 Book PTM Slot</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Firebase Backend</div>
+          <p class="text-xs">All three portals share a single unified Firebase project & security rules:</p>
+          <p class="text-xs font-mono" style="color:var(--gold-300);word-break:break-word;">
+            Project: chat-7c5d9<br />
+            Config: shared/firebase-config.js<br />
+            Rules: firestore.rules (Shared)
+          </p>
+          <span class="badge badge-teal mt-1" id="footerDataStatus">Connecting…</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Divine Public School, Balrampur (UP). All rights reserved.</span>
+        <span>Built with Real 3D WebGL & Unified Firebase Ecosystem</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { mountHeroCampus3D, mountCampusTour3D } from "./shared/three-scenes.js";
+    import { getSchoolSettings, listCollection, createRecord } from "./shared/data-store.js";
+    import {
+      escapeHtml, formatCurrency, getInitials, showToast,
+      initScrollReveals, initMobileNav, initStickyHeader
+    } from "./shared/ui.js";
+
+    initMobileNav();
+    initStickyHeader();
+    initScrollReveals();
+
+    // 1. Mount real 3D scenes immediately
+    mountHeroCampus3D(document.getElementById("hero3dStage"));
+
+    let campusController = null;
+    mountCampusTour3D(document.getElementById("campusTourStage"), (zoneId, info) => {
+      document.getElementById("zoneHudTitle").textContent = info.label;
+      document.getElementById("zoneDescTitle").textContent = info.label;
+      document.getElementById("zoneDescText").textContent = info.desc;
+    }).then((ctrl) => { campusController = ctrl; });
+
+    document.querySelectorAll("#campusZoneButtons .zone-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#campusZoneButtons .zone-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        campusController?.setZone(btn.dataset.zone);
+      });
+    });
+
+    // 2. Hydrate from unified Firebase Firestore (graceful demo fallback)
+    const FACULTY_COLORS = ["#1d4ed8", "#b45309", "#0f766e", "#6d28d9", "#be123c", "#047857"];
+    const GALLERY_META = {
+      Campus: { icon: "🏛️", grad: "linear-gradient(135deg,#183666,#0c1e3e)" },
+      Labs: { icon: "🔬", grad: "linear-gradient(135deg,#0f5f58,#0a2936)" },
+      Library: { icon: "📚", grad: "linear-gradient(135deg,#7c5416,#2c1e0c)" },
+      Sports: { icon: "🏆", grad: "linear-gradient(135deg,#8b3430,#2a1426)" },
+      Events: { icon: "🎭", grad: "linear-gradient(135deg,#4f2c82,#171333)" },
+      Transport: { icon: "🚌", grad: "linear-gradient(135deg,#1f4e78,#0a1d33)" }
+    };
+
+    async function loadSchoolContent() {
+      const [settingsRes, teachersRes, noticesRes, eventsRes, galleryRes] = await Promise.all([
+        getSchoolSettings(),
+        listCollection("teachers", { max: 12 }),
+        listCollection("notices", { whereEq: ["isPublic", true], max: 8 }),
+        listCollection("events", { max: 6 }),
+        listCollection("gallery", { max: 9 })
+      ]);
+
+      const s = settingsRes.data;
+      document.getElementById("heroUdise").textContent = s.udise;
+      document.getElementById("statStudents").textContent = s.stats?.students || "950+";
+      document.getElementById("statTeachers").textContent = s.stats?.teachers || "42+";
+      document.getElementById("statPassRate").textContent = s.stats?.passRate || "99.4%";
+      document.getElementById("statSmartClasses").textContent = s.stats?.smartClasses || "24+";
+      document.getElementById("principalMsg").textContent = s.principalMessage;
+      document.getElementById("principalName").textContent = s.principalName;
+      document.getElementById("footerAddress").textContent = s.address;
+      document.getElementById("footerUdise").textContent = s.udise;
+      document.getElementById("footerPhone").textContent = s.phone;
+      document.getElementById("footerEmail").textContent = s.email;
+      document.getElementById("footerTiming").textContent = s.timing;
+
+      const isLive = [settingsRes.source, teachersRes.source, noticesRes.source].includes("live");
+      document.getElementById("footerDataStatus").textContent = isLive ? "Firestore Live Connected" : "Demo Preview (Deploy Rules)";
+      document.getElementById("facultySourceBadge").textContent = teachersRes.source === "live" ? "Live Firestore" : "Preview Data";
+
+      // Fee Overview
+      document.getElementById("feeOverviewBody").innerHTML = (s.feeStructure || []).map((f) => `
+        <tr>
+          <td><strong>${escapeHtml(f.group)}</strong></td>
+          <td>${formatCurrency(f.tuition)} / mo</td>
+          <td>${formatCurrency(f.transport)} / mo</td>
+          <td>${formatCurrency(f.annual)} / yr</td>
+        </tr>
+      `).join("");
+
+      // Faculty
+      document.getElementById("facultyGrid").innerHTML = teachersRes.items.map((t, i) => `
+        <div class="card-dark">
+          <div class="faculty-avatar" style="background:${escapeHtml(t.color || FACULTY_COLORS[i % FACULTY_COLORS.length])};">${escapeHtml(getInitials(t.name))}</div>
+          <span class="badge badge-gold mb-1">${escapeHtml(t.designation || "Faculty")}</span>
+          <h3 class="font-display" style="font-size:1.35rem;margin-bottom:0.25rem;">${escapeHtml(t.name)}</h3>
+          <div class="text-sm text-gold mb-1">${escapeHtml(t.subject || "")}</div>
+          <p class="text-xs text-muted">${escapeHtml(t.qualification || "")} ${t.experience ? `· ${escapeHtml(t.experience)}` : ""}</p>
+          <p class="text-sm text-muted" style="margin:0;">${escapeHtml(t.bio || "")}</p>
+        </div>
+      `).join("");
+
+      // Notices Ticker + Board
+      if (noticesRes.items.length) {
+        document.getElementById("noticeTickerText").textContent = noticesRes.items.map((n) => `✦ ${n.title}`).join("     •     ");
+      }
+      document.getElementById("noticesList").innerHTML = noticesRes.items.map((n) => `
+        <article class="card-ivory" style="padding:1.25rem;border-left:4px solid ${n.pinned ? "var(--gold-500)" : "var(--teal-500)"};">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="badge ${n.pinned ? "badge-gold" : "badge-teal"}">${escapeHtml(n.category || "Notice")}</span>
+            <span class="text-xs text-muted">${escapeHtml(n.date || "Recent")}</span>
+          </div>
+          <h3 style="font-size:1.06rem;color:var(--navy-900);margin-bottom:0.35rem;">${escapeHtml(n.title)}</h3>
+          <p class="text-sm text-muted" style="margin:0;">${escapeHtml(n.body || "")}</p>
+        </article>
+      `).join("") || `<p class="text-muted">No active notices right now.</p>`;
+
+      // Events
+      document.getElementById("eventsList").innerHTML = eventsRes.items.map((e) => `
+        <article class="card-ivory" style="padding:1.25rem;display:flex;gap:1.1rem;align-items:flex-start;">
+          <div style="min-width:68px;padding:0.65rem 0.5rem;border-radius:14px;background:var(--navy-900);color:var(--gold-300);text-align:center;">
+            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;">${escapeHtml((e.category || "Event").slice(0, 6))}</div>
+            <div class="font-display" style="font-size:1.1rem;font-weight:700;">${escapeHtml(String(e.date || "").slice(5) || "TBA")}</div>
+          </div>
+          <div>
+            <h3 style="font-size:1.06rem;color:var(--navy-900);margin-bottom:0.25rem;">${escapeHtml(e.title)}</h3>
+            <div class="text-xs text-gold mb-1">📍 ${escapeHtml(e.location || e.venue || "DPS Campus")} ${e.time ? `· ${escapeHtml(e.time)}` : ""}</div>
+            <p class="text-sm text-muted" style="margin:0;">${escapeHtml(e.description || "")}</p>
+          </div>
+        </article>
+      `).join("") || `<p class="text-muted">No upcoming events scheduled.</p>`;
+
+      // Gallery
+      document.getElementById("galleryGrid").innerHTML = galleryRes.items.map((g) => {
+        const meta = GALLERY_META[g.category] || GALLERY_META.Campus;
+        const bg = g.gradient || meta.grad;
+        const icon = g.icon || meta.icon;
+        return `
+          <div class="gallery-tile" style="background:${escapeHtml(bg)};">
+            <div class="gallery-symbol">${escapeHtml(icon)}</div>
+            <span class="badge badge-gold mb-1" style="width:fit-content;">${escapeHtml(g.category || "Campus")}</span>
+            <h3 class="font-display" style="font-size:1.3rem;margin-bottom:0.3rem;">${escapeHtml(g.title || "Campus Highlight")}</h3>
+            <p class="text-xs text-muted" style="margin:0;">${escapeHtml(g.caption || "")}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    loadSchoolContent();
+
+    // 3. Admission Form -> Live Firestore `admissions`
+    document.getElementById("admissionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("admSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Inquiry…";
+
+      const payload = {
+        studentName: document.getElementById("admStudent").value.trim(),
+        parentName: document.getElementById("admParent").value.trim(),
+        phone: document.getElementById("admPhone").value.trim(),
+        classApplied: document.getElementById("admClass").value,
+        previousSchool: document.getElementById("admPrevSchool").value.trim(),
+        message: document.getElementById("admMessage").value.trim(),
+        academicYear: "2026-27",
+        source: "main-website",
+        status: "pending"
+      };
+      const email = document.getElementById("admEmail").value.trim();
+      if (email) payload.email = email;
+
+      try {
+        const res = await createRecord("admissions", payload, { allowDemoFallback: true });
+        e.target.reset();
+        showToast(
+          res.source === "live"
+            ? "Dhanyavaad! Admission inquiry Firebase mein save ho gayi hai. Jaldi callback milega."
+            : "Inquiry saved in Demo Preview mode! Deploy firestore.rules for live sync.",
+          "success",
+          5200
+        );
+      } catch (err) {
+        showToast("Error submitting inquiry: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Admission Inquiry →";
+      }
+    });
+  </script>
+</body>
+</html>
