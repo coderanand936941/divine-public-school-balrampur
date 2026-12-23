@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — Divine Public School, Balrampur (UP)</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body class="portal-body">
+
+  <!-- AUTH GATE -->
+  <div class="auth-screen" id="studentAuthScreen">
+    <div class="auth-card">
+      <div class="flex items-center justify-between gap-1 mb-2">
+        <a href="../index.html" class="brand">
+          <div class="brand-crest" style="width:42px;height:42px;font-size:1rem;">DPS</div>
+          <div>
+            <div class="brand-name" style="font-size:1rem;">Divine Public School</div>
+            <div class="brand-sub">Student Portal · Balrampur</div>
+          </div>
+        </a>
+        <a href="../index.html" class="text-xs text-gold">← Main Site</a>
+      </div>
+
+      <h1 class="font-display mt-2" style="font-size:1.75rem;">Welcome, Scholar!</h1>
+      <p class="text-sm text-muted" style="margin-bottom:0.5rem;">Sign in with your Firebase student account to access timetable, homework, results, e-library & digital ID card.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Register</button>
+      </div>
+
+      <form id="stuAuthForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group" id="stuNameField" style="display:none;">
+          <label class="form-label">Student Full Name</label>
+          <input class="form-control" id="stuName" placeholder="e.g. Aarav Verma" />
+        </div>
+        <div class="form-group" id="stuClassField" style="display:none;">
+          <label class="form-label">Class & Roll No.</label>
+          <div class="grid-2" style="gap:0.6rem;">
+            <select class="form-control" id="stuClassSelect">
+              <option>Class I</option><option>Class II</option><option>Class III</option>
+              <option>Class IV</option><option>Class V</option><option>Class VI</option>
+              <option>Class VII</option><option selected>Class VIII</option>
+            </select>
+            <input class="form-control" id="stuRoll" placeholder="Roll No." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-control" id="stuEmail" type="email" required placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control" id="stuPass" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-teal" id="stuAuthSubmitBtn" style="width:100%;">Sign In to Student Portal →</button>
+        <button type="button" class="btn btn-ghost" id="stuGoogleBtn" style="width:100%;">Continue with Google</button>
+      </form>
+
+      <div class="divider"></div>
+      <button type="button" class="btn btn-gold" id="stuDemoBtn" style="width:100%;">✨ Explore Demo Student Dashboard</button>
+      <p class="text-xs text-muted mt-2" style="text-align:center;margin-bottom:0;">
+        Shared Firebase Config: <code class="font-mono" style="color:var(--gold-300);">shared/firebase-config.js</code> (chat-7c5d9)
+      </p>
+    </div>
+  </div>
+
+  <!-- PORTAL APP SHELL -->
+  <div class="portal-shell" id="studentPortalShell" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="studentSidebar">
+      <a href="../index.html" class="brand">
+        <div class="brand-crest" style="width:40px;height:40px;font-size:0.95rem;">DPS</div>
+        <div>
+          <div class="brand-name" style="font-size:0.96rem;">Student Portal</div>
+          <div class="brand-sub">DPS Balrampur</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Student sections">
+        <button type="button" class="sidebar-btn active" data-pane="dashboard"><span class="sb-icon">🏠</span> Dashboard</button>
+        <button type="button" class="sidebar-btn" data-pane="timetable"><span class="sb-icon">🗓️</span> Timetable</button>
+        <button type="button" class="sidebar-btn" data-pane="homework"><span class="sb-icon">📝</span> Homework & Submit</button>
+        <button type="button" class="sidebar-btn" data-pane="attendance"><span class="sb-icon">📅</span> Attendance</button>
+        <button type="button" class="sidebar-btn" data-pane="results"><span class="sb-icon">🏆</span> Results & Report</button>
+        <button type="button" class="sidebar-btn" data-pane="library"><span class="sb-icon">📚</span> E-Library Notes</button>
+        <button type="button" class="sidebar-btn" data-pane="fees"><span class="sb-icon">💳</span> Fee Status</button>
+        <button type="button" class="sidebar-btn" data-pane="notices"><span class="sb-icon">📢</span> Notices & Events</button>
+        <button type="button" class="sidebar-btn" data-pane="profile"><span class="sb-icon">🪪</span> Profile & ID Card</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="btn btn-ghost btn-sm" style="width:100%;">← Main Website</a>
+        <a href="../parents.html" class="btn btn-ghost btn-sm" style="width:100%;">👨‍👩‍👧 Parents Page</a>
+        <button type="button" class="btn btn-danger btn-sm" id="stuLogoutBtn" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="flex items-center gap-1">
+          <button type="button" class="dps-icon-btn portal-mobile-btn" id="stuMobileNavBtn" aria-label="Menu">☰</button>
+          <div>
+            <strong id="stuTopTitle" style="font-size:1.05rem;">Student Dashboard</strong>
+            <div class="text-xs text-muted" id="stuTopSub">Divine Public School, Balrampur</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="badge badge-teal" id="stuModeBadge">Demo Mode</span>
+          <div class="faculty-avatar" id="stuAvatarBadge" style="width:38px;height:38px;border-radius:12px;margin:0;font-size:0.9rem;background:linear-gradient(135deg,#24a898,#0f5f58);">AV</div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div class="status-banner" id="stuStatusBanner">
+          <span>Exploring Demo Student Preview (Aarav Verma · Class VIII–A). Sign in with Firebase for live personal records.</span>
+          <button type="button" class="btn btn-gold btn-sm" id="stuBannerLoginBtn">Sign In</button>
+        </div>
+
+        <!-- 1. DASHBOARD -->
+        <section class="portal-pane active" data-pane-view="dashboard">
+          <div class="grid-4 mb-3">
+            <div class="kpi-card">
+              <div><div class="kpi-value" id="kpiAtt">94%</div><div class="kpi-label">Attendance Rate</div></div>
+              <div class="kpi-icon" style="color:var(--emerald);">📅</div>
+            </div>
+            <div class="kpi-card">
+              <div><div class="kpi-value" id="kpiAvg">91.2%</div><div class="kpi-label">Exam Average</div></div>
+              <div class="kpi-icon" style="color:var(--gold-300);">🌟</div>
+            </div>
+            <div class="kpi-card">
+              <div><div class="kpi-value" id="kpiHw">3</div><div class="kpi-label">Active Homework</div></div>
+              <div class="kpi-icon" style="color:var(--teal-400);">📝</div>
+            </div>
+            <div class="kpi-card">
+              <div><div class="kpi-value" id="kpiBooks">4</div><div class="kpi-label">E-Library Packs</div></div>
+              <div class="kpi-icon" style="color:var(--blue);">📚</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:stretch;">
+            <!-- Real 3D Golden Trophy Pedestal -->
+            <div class="card-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h2 class="font-display" style="font-size:1.4rem;margin:0;">3D Achievement Trophy Shelf</h2>
+                  <span class="badge badge-gold">Tagore House</span>
+                </div>
+                <p class="text-xs text-muted">Top 5% academic consistency & Inter-House Science Exhibition Merit Star.</p>
+              </div>
+              <div id="studentTrophy3d" style="width:100%;height:260px;border-radius:16px;background:radial-gradient(circle at 50% 50%,rgba(217,168,78,0.16),rgba(5,12,26,0.75));border:1px solid rgba(217,168,78,0.22);"></div>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <span class="badge badge-green">🏅 90%+ Scholar</span>
+                <span class="badge badge-teal">🔬 Science Fair Star</span>
+                <span class="badge badge-gold">⚡ Punctuality Badge</span>
+              </div>
+            </div>
+
+            <!-- Quick Homework & Notice Summary -->
+            <div class="card-dark" style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display" style="font-size:1.4rem;margin:0;">Priority Homework</h2>
+                <button type="button" class="text-xs text-gold" data-jump="homework">View All →</button>
+              </div>
+              <div id="dashHwList" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+              <div class="divider" style="margin:0.4rem 0;"></div>
+              <h3 class="font-display" style="font-size:1.15rem;margin:0;">Latest School Notice</h3>
+              <div id="dashNoticeCard" style="padding:0.9rem;border-radius:12px;background:rgba(217,168,78,0.08);border:1px solid rgba(217,168,78,0.24);"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TIMETABLE -->
+        <section class="portal-pane" data-pane-view="timetable">
+          <div class="card-dark">
+            <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+              <div>
+                <h2 class="font-display" style="margin:0;">Weekly Class Timetable</h2>
+                <p class="text-sm text-muted" style="margin:0;">Academic Session 2026–27 · 7:45 AM – 2:00 PM</p>
+              </div>
+              <span class="badge badge-gold" id="timetableClassBadge">Class VIII – A</span>
+            </div>
+            <div class="table-wrap">
+              <table class="dps-table" style="min-width:780px;">
+                <thead>
+                  <tr><th>Day</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>Recess</th><th>P5</th><th>P6</th><th>P7</th></tr>
+                </thead>
+                <tbody id="timetableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. HOMEWORK -->
+        <section class="portal-pane" data-pane-view="homework">
+          <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+            <div>
+              <h2 class="font-display" style="margin:0;">Homework & Assignments</h2>
+              <p class="text-sm text-muted" style="margin:0;">Submit your homework answers or HTTPS project link directly to Firebase.</p>
+            </div>
+          </div>
+          <div class="grid-2" id="homeworkCards"></div>
+        </section>
+
+        <!-- 4. ATTENDANCE -->
+        <section class="portal-pane" data-pane-view="attendance">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card-dark" style="text-align:center;">
+              <h2 class="font-display">Attendance Overview</h2>
+              <div class="ring-wrap mt-2 mb-2">
+                <svg viewBox="0 0 120 120" width="152" height="152">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="11" />
+                  <circle id="attRingArc" cx="60" cy="60" r="50" fill="none" stroke="#3ccbb9" stroke-width="11" stroke-linecap="round"
+                    stroke-dasharray="314" stroke-dashoffset="20" transform="rotate(-90 60 60)" />
+                </svg>
+                <div class="ring-center"><strong id="attRingPct">94%</strong><span>Present</span></div>
+              </div>
+              <p class="text-sm text-muted" id="attSummaryText">Great consistency! Minimum 75% required for term examinations.</p>
+            </div>
+
+            <div class="card-dark">
+              <h2 class="font-display mb-2">Daily Log</h2>
+              <div class="table-wrap">
+                <table class="dps-table" style="min-width:380px;">
+                  <thead><tr><th>Date</th><th>Class</th><th>Status</th></tr></thead>
+                  <tbody id="attendanceLogBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RESULTS & REPORT CARD -->
+        <section class="portal-pane" data-pane-view="results">
+          <div class="card-dark print-area" id="reportCardArea">
+            <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+              <div>
+                <span class="badge badge-gold mb-1">Official Progress Report</span>
+                <h2 class="font-display" id="resExamName" style="margin:0;">Half-Yearly Examination 2026–27</h2>
+                <p class="text-sm text-muted" id="resStudentMeta" style="margin:0;">Aarav Verma · Class VIII – A · Roll DPS-26-0801</p>
+              </div>
+              <div class="flex gap-1 no-print">
+                <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">🖨️ Print Report Card</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="dps-table" style="min-width:480px;">
+                <thead><tr><th>Subject</th><th>Marks Obtained</th><th>Max Marks</th><th>Percentage</th><th>Grade</th></tr></thead>
+                <tbody id="resultsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3" style="padding:1rem;border-radius:14px;background:rgba(217,168,78,0.1);border:1px solid rgba(217,168,78,0.28);">
+              <div>
+                <strong class="text-gold">Aggregate Score: <span id="resTotalPct">91.2%</span></strong>
+                <p class="text-xs text-muted" id="resRemarks" style="margin:0.25rem 0 0;">Consistent analytical thinker.</p>
+              </div>
+              <span class="badge badge-green" id="resOverallGrade" style="font-size:0.85rem;padding:0.4rem 0.9rem;">Grade A1 · Outstanding</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. E-LIBRARY -->
+        <section class="portal-pane" data-pane-view="library">
+          <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+            <div>
+              <h2 class="font-display" style="margin:0;">E-Library & Study Materials</h2>
+              <p class="text-sm text-muted" style="margin:0;">Teacher-curated notes, worksheets, revision decks & digital guides.</p>
+            </div>
+            <input class="form-control" id="libSearch" placeholder="Search notes by subject/title…" style="max-width:280px;" />
+          </div>
+          <div class="grid-2" id="libraryGrid"></div>
+        </section>
+
+        <!-- 7. FEES -->
+        <section class="portal-pane" data-pane-view="fees">
+          <div class="card-dark">
+            <h2 class="font-display mb-2">Fee Payment & Receipts</h2>
+            <div class="table-wrap">
+              <table class="dps-table">
+                <thead><tr><th>Description</th><th>Amount</th><th>Due Date</th><th>Receipt No.</th><th>Status</th></tr></thead>
+                <tbody id="studentFeesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. NOTICES & EVENTS -->
+        <section class="portal-pane" data-pane-view="notices">
+          <div class="grid-2">
+            <div class="card-dark">
+              <h2 class="font-display mb-2">School Notices</h2>
+              <div id="stuNoticesList" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+            </div>
+            <div class="card-dark">
+              <h2 class="font-display mb-2">Upcoming Events</h2>
+              <div id="stuEventsList" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. PROFILE & DIGITAL ID CARD -->
+        <section class="portal-pane" data-pane-view="profile">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card-dark">
+              <h2 class="font-display mb-2">My Student Profile</h2>
+              <form id="stuProfileForm" class="form-grid" style="grid-template-columns:1fr;">
+                <div class="form-group">
+                  <label class="form-label">Display Name</label>
+                  <input class="form-control" id="profName" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Class</label>
+                  <input class="form-control" id="profClass" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Roll Number</label>
+                  <input class="form-control" id="profRoll" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Phone</label>
+                  <input class="form-control" id="profPhone" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your Firebase UID (Give to Admin to link records)</label>
+                  <div class="flex gap-1">
+                    <input class="form-control font-mono text-xs" id="profUid" readonly />
+                    <button type="button" class="btn btn-ghost btn-sm" id="copyStuUidBtn">Copy</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-gold">Save Profile Changes</button>
+              </form>
+            </div>
+
+            <div>
+              <div class="id-card print-area">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="brand">
+                    <div class="brand-crest" style="width:40px;height:40px;font-size:0.95rem;">DPS</div>
+                    <div>
+                      <div class="brand-name" style="font-size:1rem;">Divine Public School</div>
+                      <div class="brand-sub">Balrampur · UP · 271201</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-gold">2026–27</span>
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                  <div class="faculty-avatar" id="idAvatar" style="width:74px;height:74px;margin:0;background:linear-gradient(135deg,#24a898,#102a52);font-size:1.7rem;">AV</div>
+                  <div>
+                    <h3 class="font-display" id="idName" style="font-size:1.45rem;margin-bottom:0.2rem;">Aarav Verma</h3>
+                    <div class="text-sm text-gold" id="idClass">Class VIII – A</div>
+                    <div class="text-xs font-mono text-muted mt-1" id="idRoll">Roll: DPS-26-0801</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="flex justify-between text-xs text-muted">
+                  <span>UDISE: <strong class="font-mono">09522901604</strong></span>
+                  <span>Tagore House</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-2 no-print" onclick="window.print()">🖨️ Print Digital ID Card</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { mountTrophyShelf3D } from "../shared/three-scenes.js";
+    import {
+      initAuthWatcher, signInEmail, signUpEmail, signInGoogle, signOutUser,
+      saveUserProfile, formatFirebaseError
+    } from "../shared/firebase-config.js";
+    import { listCollection, createRecord, getDemoTimetable } from "../shared/data-store.js";
+    import { escapeHtml, formatCurrency, getInitials, showToast, openModal, closeModal, computeGrade } from "../shared/ui.js";
+
+    let authMode = "login";
+    let isDemo = false;
+    let currentUser = null;
+    let currentProfile = null;
+    let trophyMounted = false;
+    let cachedMaterials = [];
+
+    // Auth Tabs
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        authMode = btn.dataset.authTab;
+        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isSignup = authMode === "signup";
+        document.getElementById("stuNameField").style.display = isSignup ? "flex" : "none";
+        document.getElementById("stuClassField").style.display = isSignup ? "flex" : "none";
+        document.getElementById("stuAuthSubmitBtn").textContent = isSignup ? "Create Student Account →" : "Sign In to Student Portal →";
+      });
+    });
+
+    document.getElementById("stuAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("stuEmail").value;
+      const password = document.getElementById("stuPass").value;
+      try {
+        if (authMode === "signup") {
+          await signUpEmail({
+            email, password,
+            displayName: document.getElementById("stuName").value,
+            className: document.getElementById("stuClassSelect").value,
+            rollNo: document.getElementById("stuRoll").value,
+            role: "student"
+          });
+          showToast("Student account registered! Welcome to DPS Portal.", "success");
+        } else {
+          await signInEmail(email, password);
+          showToast("Welcome back to Student Portal!", "success");
+        }
+      } catch (err) {
+        showToast(formatFirebaseError(err), "error", 5200);
+      }
+    });
+
+    document.getElementById("stuGoogleBtn").addEventListener("click", async () => {
+      try {
+        await signInGoogle("student");
+        showToast("Signed in with Google!", "success");
+      } catch (err) {
+        showToast(formatFirebaseError(err), "error", 5200);
+      }
+    });
+
+    document.getElementById("stuDemoBtn").addEventListener("click", () => {
+      isDemo = true;
+      showPortal();
+    });
+
+    document.getElementById("stuBannerLoginBtn").addEventListener("click", () => {
+      isDemo = false;
+      document.getElementById("studentPortalShell").style.display = "none";
+      document.getElementById("studentAuthScreen").style.display = "grid";
+    });
+
+    document.getElementById("stuLogoutBtn").addEventListener("click", async () => {
+      isDemo = false;
+      if (currentUser) await signOutUser();
+      document.getElementById("studentPortalShell").style.display = "none";
+      document.getElementById("studentAuthScreen").style.display = "grid";
+      showToast("Signed out.", "info");
+    });
+
+    // Sidebar navigation
+    function switchPane(pane) {
+      document.querySelectorAll(".sidebar-btn").forEach((b) => b.classList.toggle("active", b.dataset.pane === pane));
+      document.querySelectorAll(".portal-pane").forEach((p) => p.classList.toggle("active", p.dataset.paneView === pane));
+      document.getElementById("stuTopTitle").textContent =
+        document.querySelector(`.sidebar-btn[data-pane="${pane}"]`)?.textContent.trim().replace(/^[^\s]+\s*/, "") || "Student Portal";
+      document.getElementById("studentSidebar").classList.remove("is-open");
+    }
+    document.querySelectorAll(".sidebar-btn").forEach((btn) => btn.addEventListener("click", () => switchPane(btn.dataset.pane)));
+    document.querySelectorAll("[data-jump]").forEach((btn) => btn.addEventListener("click", () => switchPane(btn.dataset.jump)));
+    document.getElementById("stuMobileNavBtn").addEventListener("click", () => {
+      document.getElementById("studentSidebar").classList.toggle("is-open");
+    });
+
+    function showPortal() {
+      document.getElementById("studentAuthScreen").style.display = "none";
+      document.getElementById("studentPortalShell").style.display = "grid";
+      if (!trophyMounted) {
+        trophyMounted = true;
+        mountTrophyShelf3D(document.getElementById("studentTrophy3d"));
+      }
+      loadStudentData();
+    }
+
+    async function loadStudentData() {
+      const uid = currentUser?.uid || null;
+      const displayName = currentProfile?.displayName || currentUser?.displayName || "Aarav Verma";
+      const cls = currentProfile?.className || "Class VIII – A";
+      const roll = currentProfile?.rollNo || "DPS-26-0801";
+
+      document.getElementById("stuTopSub").textContent = `${displayName} · ${cls}`;
+      document.getElementById("stuAvatarBadge").textContent = getInitials(displayName);
+      document.getElementById("idAvatar").textContent = getInitials(displayName);
+      document.getElementById("idName").textContent = displayName;
+      document.getElementById("idClass").textContent = cls;
+      document.getElementById("idRoll").textContent = `Roll: ${roll}`;
+      document.getElementById("profName").value = displayName;
+      document.getElementById("profClass").value = currentProfile?.className || "Class VIII";
+      document.getElementById("profRoll").value = currentProfile?.rollNo || "";
+      document.getElementById("profPhone").value = currentProfile?.phone || "";
+      document.getElementById("profUid").value = uid || "Sign in to get your Firebase UID";
+      document.getElementById("timetableClassBadge").textContent = cls;
+
+      const banner = document.getElementById("stuStatusBanner");
+      const modeBadge = document.getElementById("stuModeBadge");
+      if (uid) {
+        banner.classList.add("is-live");
+        banner.innerHTML = `<span>Signed in live as <strong>${escapeHtml(displayName)}</strong> (${escapeHtml(currentUser.email)}) · Firebase project <code>chat-7c5d9</code></span>`;
+        modeBadge.textContent = "Live Firebase";
+        modeBadge.className = "badge badge-green";
+      } else {
+        banner.classList.remove("is-live");
+        modeBadge.textContent = "Demo Preview";
+        modeBadge.className = "badge badge-gold";
+      }
+
+      const [hwRes, attRes, resRes, matRes, feeRes, ntcRes, evtRes] = await Promise.all([
+        listCollection("homework", { max: 20 }),
+        uid ? listCollection("attendance", { whereEq: ["studentUid", uid], max: 30 }) : listCollection("attendance", { max: 15 }),
+        uid ? listCollection("results", { whereEq: ["studentUid", uid], max: 5 }) : listCollection("results", { max: 2 }),
+        listCollection("materials", { max: 30 }),
+        uid ? listCollection("fees", { whereEq: ["studentUid", uid], max: 12 }) : listCollection("fees", { max: 8 }),
+        listCollection("notices", { max: 10 }),
+        listCollection("events", { max: 6 })
+      ]);
+
+      // KPIs
+      const present = attRes.items.filter((a) => a.status === "Present").length;
+      const attPct = attRes.items.length ? Math.round((present / attRes.items.length) * 100) : 94;
+      document.getElementById("kpiAtt").textContent = `${attPct}%`;
+      document.getElementById("kpiHw").textContent = String(hwRes.items.length);
+      document.getElementById("kpiBooks").textContent = String(matRes.items.length);
+      document.getElementById("attRingPct").textContent = `${attPct}%`;
+      document.getElementById("attRingArc").setAttribute("stroke-dashoffset", String(314 - (314 * attPct) / 100));
+
+      // Dashboard Homework & Notice
+      document.getElementById("dashHwList").innerHTML = hwRes.items.slice(0, 3).map((h) => `
+        <div style="padding:0.85rem;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+          <div class="flex justify-between items-center gap-1">
+            <strong class="text-sm">${escapeHtml(h.subject || "")}: ${escapeHtml(h.title)}</strong>
+            <span class="badge badge-gold">Due ${escapeHtml(h.dueDate || "Soon")}</span>
+          </div>
+        </div>
+      `).join("");
+      const firstNotice = ntcRes.items[0];
+      document.getElementById("dashNoticeCard").innerHTML = firstNotice
+        ? `<strong class="text-gold text-sm">${escapeHtml(firstNotice.title)}</strong><p class="text-xs text-muted mt-1" style="margin:0;">${escapeHtml(firstNotice.body || "")}</p>`
+        : `<p class="text-xs text-muted" style="margin:0;">No new circulars.</p>`;
+
+      // Timetable
+      document.getElementById("timetableBody").innerHTML = getDemoTimetable().map((row) => `
+        <tr>
+          <td><strong class="text-gold">${escapeHtml(row.day)}</strong></td>
+          ${row.slots.map((s) => `<td>${s === "Break" ? `<span class="badge badge-gold">Break</span>` : escapeHtml(s)}</td>`).join("")}
+        </tr>
+      `).join("");
+
+      // Homework Cards with Submit Modal
+      document.getElementById("homeworkCards").innerHTML = hwRes.items.map((h) => `
+        <div class="card-dark">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="badge badge-teal">${escapeHtml(h.subject || "Subject")}</span>
+            <span class="badge badge-gold">Due ${escapeHtml(h.dueDate || "TBA")}</span>
+          </div>
+          <h3 class="font-display" style="font-size:1.25rem;">${escapeHtml(h.title)}</h3>
+          <p class="text-sm text-muted">${escapeHtml(h.description || "")}</p>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-xs text-muted">👨‍🏫 ${escapeHtml(h.teacherName || h.teacher || "Class Teacher")}</span>
+            <button type="button" class="btn btn-teal btn-sm" data-submit-hw="${escapeHtml(h.id)}" data-hw-title="${escapeHtml(h.title)}">Submit Work →</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-submit-hw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hwId = btn.dataset.submitHw;
+          const title = btn.dataset.hwTitle;
+          openModal(`Submit Homework: ${title}`, `
+            <form id="hwSubmitForm" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label class="form-label">Your Answer / Notes *</label>
+                <textarea class="form-control" id="hwAnswerText" required minlength="3" placeholder="Type your solution or summary..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Project Link (Optional HTTPS URL)</label>
+                <input class="form-control" id="hwAnswerLink" type="url" placeholder="https://drive.google.com/..." />
+              </div>
+              <button type="submit" class="btn btn-gold">Submit Assignment</button>
+            </form>
+          `);
+          document.getElementById("hwSubmitForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const linkVal = document.getElementById("hwAnswerLink").value.trim();
+            const payload = {
+              homeworkId: hwId,
+              studentUid: currentUser?.uid || "demo-student",
+              studentName: displayName,
+              className: currentProfile?.className || "Class VIII",
+              answerText: document.getElementById("hwAnswerText").value.trim(),
+              status: "submitted"
+            };
+            if (linkVal && linkVal.startsWith("https://")) payload.link = linkVal;
+            try {
+              const r = await createRecord("submissions", payload, { allowDemoFallback: !currentUser });
+              closeModal();
+              showToast(r.source === "live" ? "Homework submitted to Firebase!" : "Submitted in Demo Preview mode!", "success");
+            } catch (err) {
+              showToast(formatFirebaseError(err), "error");
+            }
+          });
+        });
+      });
+
+      // Attendance Log
+      document.getElementById("attendanceLogBody").innerHTML = attRes.items.map((a) => `
+        <tr>
+          <td class="font-mono">${escapeHtml(a.date || "—")}</td>
+          <td>${escapeHtml(a.className || cls)}</td>
+          <td><span class="badge ${a.status === "Present" ? "badge-green" : a.status === "Late" ? "badge-amber" : "badge-red"}">${escapeHtml(a.status)}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="3" class="text-muted">No attendance records yet.</td></tr>`;
+
+      // Results
+      const res = resRes.items[0];
+      if (res) {
+        document.getElementById("kpiAvg").textContent = `${res.percentage}%`;
+        document.getElementById("resExamName").textContent = res.examName || "Examination Report";
+        document.getElementById("resStudentMeta").textContent = `${res.studentName || displayName} · ${res.className || cls}`;
+        document.getElementById("resTotalPct").textContent = `${res.percentage}%`;
+        document.getElementById("resRemarks").textContent = res.remarks || "";
+        const overall = computeGrade(res.percentage);
+        document.getElementById("resOverallGrade").textContent = `Grade ${overall.grade} · ${overall.label}`;
+        document.getElementById("resultsTableBody").innerHTML = (res.subjects || []).map((s) => {
+          const pct = Math.round((Number(s.marks) / Number(s.max || 100)) * 100);
+          const g = computeGrade(pct);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(s.subject)}</strong></td>
+              <td>${escapeHtml(s.marks)}</td>
+              <td>${escapeHtml(s.max || 100)}</td>
+              <td>${pct}%</td>
+              <td><span class="badge badge-teal">${g.grade}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // E-Library
+      cachedMaterials = matRes.items;
+      renderLibrary(cachedMaterials);
+
+      // Fees
+      document.getElementById("studentFeesBody").innerHTML = feeRes.items.map((f) => `
+        <tr>
+          <td><strong>${escapeHtml(f.title)}</strong></td>
+          <td>${formatCurrency(f.amount)}</td>
+          <td>${escapeHtml(f.dueDate || "—")}</td>
+          <td class="font-mono text-xs">${escapeHtml(f.receiptNo || "—")}</td>
+          <td><span class="badge ${f.status === "Paid" ? "badge-green" : "badge-amber"}">${escapeHtml(f.status)}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="text-muted">No fee invoices found.</td></tr>`;
+
+      // Notices & Events
+      document.getElementById("stuNoticesList").innerHTML = ntcRes.items.map((n) => `
+        <div style="padding:0.9rem;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+          <span class="badge badge-gold mb-1">${escapeHtml(n.category || "Notice")}</span>
+          <h4 style="margin:0.2rem 0;">${escapeHtml(n.title)}</h4>
+          <p class="text-xs text-muted" style="margin:0;">${escapeHtml(n.body || "")}</p>
+        </div>
+      `).join("");
+      document.getElementById("stuEventsList").innerHTML = evtRes.items.map((ev) => `
+        <div style="padding:0.9rem;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+          <span class="badge badge-teal mb-1">${escapeHtml(ev.date || "TBA")}</span>
+          <h4 style="margin:0.2rem 0;">${escapeHtml(ev.title)}</h4>
+          <p class="text-xs text-muted" style="margin:0;">📍 ${escapeHtml(ev.location || ev.venue || "DPS Campus")} — ${escapeHtml(ev.description || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderLibrary(items) {
+      document.getElementById("libraryGrid").innerHTML = items.map((m) => `
+        <div class="card-dark">
+          <div class="flex items-center justify-between mb-1">
+            <span class="badge badge-blue">${escapeHtml(m.subject || "Study")}</span>
+            <span class="badge badge-gold">${escapeHtml(m.type || "Notes")}</span>
+          </div>
+          <h3 class="font-display" style="font-size:1.2rem;">${escapeHtml(m.title)}</h3>
+          <p class="text-xs text-muted">${escapeHtml(m.description || m.size || "Curated classroom resource")}</p>
+          ${m.url && m.url.startsWith("https://")
+            ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener" class="btn btn-teal btn-sm">Open Resource ↗</a>`
+            : `<span class="badge badge-teal">Available in Class Library</span>`}
+        </div>
+      `).join("") || `<p class="text-muted">No matching study materials.</p>`;
+    }
+
+    document.getElementById("libSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderLibrary(cachedMaterials.filter((m) => `${m.title} ${m.subject} ${m.type}`.toLowerCase().includes(q)));
+    });
+
+    document.getElementById("copyStuUidBtn").addEventListener("click", async () => {
+      const val = document.getElementById("profUid").value;
+      if (!val || val.startsWith("Sign in")) return showToast("Sign in first to copy your UID.", "warning");
+      await navigator.clipboard.writeText(val);
+      showToast("Firebase UID copied!", "success");
+    });
+
+    document.getElementById("stuProfileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return showToast("Sign in to save profile changes to Firebase.", "warning");
+      try {
+        await saveUserProfile(currentUser.uid, {
+          displayName: document.getElementById("profName").value.trim(),
+          className: document.getElementById("profClass").value.trim(),
+          rollNo: document.getElementById("profRoll").value.trim(),
+          phone: document.getElementById("profPhone").value.trim()
+        });
+        showToast("Profile updated in Firestore!", "success");
+        currentProfile = {
+          ...(currentProfile || {}),
+          displayName: document.getElementById("profName").value.trim(),
+          className: document.getElementById("profClass").value.trim(),
+          rollNo: document.getElementById("profRoll").value.trim(),
+          phone: document.getElementById("profPhone").value.trim()
+        };
+        loadStudentData();
+      } catch (err) {
+        showToast(formatFirebaseError(err), "error");
+      }
+    });
+
+    initAuthWatcher((user, profile) => {
+      currentUser = user;
+      currentProfile = profile;
+      if (user) {
+        isDemo = false;
+        showPortal();
+      } else if (!isDemo) {
+        document.getElementById("studentPortalShell").style.display = "none";
+        document.getElementById("studentAuthScreen").style.display = "grid";
+      }
+    });
+  </script>
+</body>
+</html>
